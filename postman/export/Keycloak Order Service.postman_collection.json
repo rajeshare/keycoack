@@ -1,0 +1,23 @@
+{
+  "info": {
+    "_postman_id": "d5f28af6-cf6d-4eb7-bce4-95c641acb3f3",
+    "name": "Keycloak Order Service",
+    "description": "Keycloak-protected Order Service demo. Get an access token with Authorization Code (With PKCE), then put the token in the access_token variable.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{access_token}}", "type": "string" }]
+  },
+  "item": [
+    { "name": "Public health", "request": { "method": "GET", "url": "{{baseUrl}}/public/health" } },
+    { "name": "List orders (USER or ADMIN)", "request": { "method": "GET", "url": "{{baseUrl}}/orders" } },
+    { "name": "Current profile (USER or ADMIN)", "request": { "method": "GET", "url": "{{baseUrl}}/profile" } },
+    { "name": "Delete order (ADMIN only)", "request": { "method": "DELETE", "url": "{{baseUrl}}/orders/{{orderId}}" } }
+  ],
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8081", "type": "string" },
+    { "key": "orderId", "value": "101", "type": "string" },
+    { "key": "access_token", "value": "", "type": "string" }
+  ]
+}

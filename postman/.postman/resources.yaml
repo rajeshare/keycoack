@@ -1,0 +1,16 @@
+# Use this workspace to collaborate
+workspace:
+  id: a849261a-19bf-4ca8-8df9-580ca85d8daa
+
+localResources:
+  environments:
+    - ../Keycloak Order Service - Local-1.environment.yaml
+  collections:
+    - ../Keycloak Order Service
+
+# Each entry here maps a local resource to one or more corresponding objects in Postman Cloud
+
+cloudResources:
+  collections:
+    ../postman/collections/Keycloak Order Service: 19771e00-569b-46e7-a519-a3cec7943eea
+    ../Keycloak Order Service: d5f28af6-cf6d-4eb7-bce4-95c641acb3f3

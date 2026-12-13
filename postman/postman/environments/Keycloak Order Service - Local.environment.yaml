@@ -1,0 +1,6 @@
+name: Keycloak Order Service - Local
+values:
+  - key: baseUrl
+    value: 'http://localhost:8081'
+  - key: orderId
+    value: '101'

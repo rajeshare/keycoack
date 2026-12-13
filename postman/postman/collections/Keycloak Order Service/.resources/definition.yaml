@@ -1,0 +1,15 @@
+$kind: collection
+description: Order Service requests secured by Keycloak. In Postman, select the collection Authorization tab, choose OAuth 2.0, configure Authorization Code (With PKCE) using the settings in the project README, get a new token, and choose Use Token. The protected requests use the access_token collection variable.
+variables:
+  access_token: ""
+auth:
+  type: oauth2
+  credentials:
+    addTokenTo: header
+    tokenName: Keycloak Local
+    grant_type: authorization_code_with_pkce
+    redirect_uri: https://oauth.pstmn.io/v1/callback
+    authUrl: http://localhost:8080/realms/ecommerce/protocol/openid-connect/auth
+    accessTokenUrl: http://localhost:8080/realms/ecommerce/protocol/openid-connect/token
+    clientId: ecommerce-client
+    scope: openid profile email

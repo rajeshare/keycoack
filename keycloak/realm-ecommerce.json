@@ -1,0 +1,60 @@
+{
+  "realm": "ecommerce",
+  "enabled": true,
+  "roles": {
+    "realm": [
+      { "name": "USER", "description": "View orders" },
+      { "name": "ADMIN", "description": "View and delete orders" }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "ecommerce-client",
+      "name": "Ecommerce public client",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "implicitFlowEnabled": false,
+      "redirectUris": ["https://oauth.pstmn.io/v1/callback"],
+      "webOrigins": [],
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      },
+      "protocolMappers": [
+        {
+          "name": "order-service-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "consentRequired": false,
+          "config": {
+            "included.custom.audience": "order-service",
+            "access.token.claim": "true",
+            "id.token.claim": "false"
+          }
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "rajesh",
+      "enabled": true,
+      "email": "rajesh@example.com",
+      "firstName": "Rajesh",
+      "lastName": "User",
+      "credentials": [{ "type": "password", "value": "user-local", "temporary": false }],
+      "realmRoles": ["USER"]
+    },
+    {
+      "username": "adminuser",
+      "enabled": true,
+        "email": "admin@example.com",
+      "firstName": "Admin",
+      "lastName": "User",
+      "credentials": [{ "type": "password", "value": "admin-user-local", "temporary": false }],
+      "realmRoles": ["ADMIN"]
+    }
+  ]
+}

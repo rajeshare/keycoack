@@ -1,0 +1,10 @@
+$kind: collection
+description: Order Service requests secured by Keycloak. In Postman, select the collection Authorization tab, choose OAuth 2.0, configure Authorization Code (With PKCE) using the settings in the project README, get a new token, and choose Use Token. The protected requests use the access_token collection variable.
+variables:
+  access_token: ""
+auth:
+  - id: 4e2aab30-c24b-4208-84dd-61da6456efe4
+    type: bearer
+    name: bearer auth
+    credentials:
+      token: "{{access_token}}"
